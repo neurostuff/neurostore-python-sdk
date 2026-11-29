@@ -7,9 +7,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **positive** | [**AnalysisQueryContrastSide**](AnalysisQueryContrastSide.md) |  | [optional] 
 **negative** | [**AnalysisQueryContrastSide**](AnalysisQueryContrastSide.md) |  | [optional] 
+**shared** | [**AnalysisQueryContrastShared**](AnalysisQueryContrastShared.md) |  | [optional] 
 **key** | [**AnalysisQueryNormalizedIds**](AnalysisQueryNormalizedIds.md) |  | [optional] 
-**set** | [**AnalysisQueryNormalizedIds**](AnalysisQueryNormalizedIds.md) |  | [optional] 
 **kind** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
+**measure** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
+**baseline_type** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
+**direction** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
 **groups** | [**AnalysisQueryText**](AnalysisQueryText.md) |  | [optional] 
 
 ## Example

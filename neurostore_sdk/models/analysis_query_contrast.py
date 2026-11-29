@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
+from neurostore_sdk.models.analysis_query_contrast_shared import AnalysisQueryContrastShared
 from neurostore_sdk.models.analysis_query_contrast_side import AnalysisQueryContrastSide
 from neurostore_sdk.models.analysis_query_normalized_ids import AnalysisQueryNormalizedIds
 from neurostore_sdk.models.analysis_query_text import AnalysisQueryText
@@ -34,11 +35,14 @@ class AnalysisQueryContrast(BaseModel):
     """ # noqa: E501
     positive: Optional[AnalysisQueryContrastSide] = None
     negative: Optional[AnalysisQueryContrastSide] = None
+    shared: Optional[AnalysisQueryContrastShared] = None
     key: Optional[AnalysisQueryNormalizedIds] = None
-    set: Optional[AnalysisQueryNormalizedIds] = None
     kind: Optional[AnalysisQueryValue] = None
+    measure: Optional[AnalysisQueryValue] = None
+    baseline_type: Optional[AnalysisQueryValue] = None
+    direction: Optional[AnalysisQueryValue] = None
     groups: Optional[AnalysisQueryText] = None
-    __properties: ClassVar[List[str]] = ["positive", "negative", "key", "set", "kind", "groups"]
+    __properties: ClassVar[List[str]] = ["positive", "negative", "shared", "key", "kind", "measure", "baseline_type", "direction", "groups"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,15 +88,24 @@ class AnalysisQueryContrast(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of negative
         if self.negative is not None:
             _dict['negative'] = self.negative.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shared
+        if self.shared is not None:
+            _dict['shared'] = self.shared.to_dict()
         # override the default output from pydantic by calling `to_dict()` of key
         if self.key is not None:
             _dict['key'] = self.key.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of set
-        if self.set is not None:
-            _dict['set'] = self.set.to_dict()
         # override the default output from pydantic by calling `to_dict()` of kind
         if self.kind is not None:
             _dict['kind'] = self.kind.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of measure
+        if self.measure is not None:
+            _dict['measure'] = self.measure.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of baseline_type
+        if self.baseline_type is not None:
+            _dict['baseline_type'] = self.baseline_type.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of direction
+        if self.direction is not None:
+            _dict['direction'] = self.direction.to_dict()
         # override the default output from pydantic by calling `to_dict()` of groups
         if self.groups is not None:
             _dict['groups'] = self.groups.to_dict()
@@ -110,9 +123,12 @@ class AnalysisQueryContrast(BaseModel):
         _obj = cls.model_validate({
             "positive": AnalysisQueryContrastSide.from_dict(obj["positive"]) if obj.get("positive") is not None else None,
             "negative": AnalysisQueryContrastSide.from_dict(obj["negative"]) if obj.get("negative") is not None else None,
+            "shared": AnalysisQueryContrastShared.from_dict(obj["shared"]) if obj.get("shared") is not None else None,
             "key": AnalysisQueryNormalizedIds.from_dict(obj["key"]) if obj.get("key") is not None else None,
-            "set": AnalysisQueryNormalizedIds.from_dict(obj["set"]) if obj.get("set") is not None else None,
             "kind": AnalysisQueryValue.from_dict(obj["kind"]) if obj.get("kind") is not None else None,
+            "measure": AnalysisQueryValue.from_dict(obj["measure"]) if obj.get("measure") is not None else None,
+            "baseline_type": AnalysisQueryValue.from_dict(obj["baseline_type"]) if obj.get("baseline_type") is not None else None,
+            "direction": AnalysisQueryValue.from_dict(obj["direction"]) if obj.get("direction") is not None else None,
             "groups": AnalysisQueryText.from_dict(obj["groups"]) if obj.get("groups") is not None else None
         })
         return _obj

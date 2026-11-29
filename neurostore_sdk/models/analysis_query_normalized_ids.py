@@ -28,7 +28,7 @@ ANALYSISQUERYNORMALIZEDIDS_ONE_OF_SCHEMAS = ["AnalysisQueryNormalizedIdsOneOf", 
 
 class AnalysisQueryNormalizedIds(BaseModel):
     """
-    Ids (an id, or a list of them, any of which may match), as analysis-query-normalized without text. An analysis whose record states the feature but maps none of it is excluded unless `when_unmapped` is `include`. 
+    Ids (an id, or a list of them, any of which may match), as analysis-query-normalized without text or descendants: the vocabulary has no hierarchy. An analysis whose record states the feature but maps none of it is excluded unless `when_unmapped` is `include`. 
     """
     # data type: AnalysisQueryStrings
     oneof_schema_1_validator: Optional[AnalysisQueryStrings] = None

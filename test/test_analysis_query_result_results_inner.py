@@ -87,11 +87,48 @@ class TestAnalysisQueryResultResultsInner(unittest.TestCase):
                                     ids = [
                                         ''
                                         ], ), 
-                                set = neurostore_sdk.models.analysis_features_contrast_key.AnalysisFeaturesContrastKey(
-                                    ids = [
+                                kind = '', 
+                                measure = '', 
+                                baseline_type = '', 
+                                direction = '', 
+                                shared = neurostore_sdk.models.analysis_features_contrast_shared.AnalysisFeaturesContrastShared(
+                                    facet = [
                                         ''
                                         ], ), 
-                                kind = '', 
+                                cells = [
+                                    neurostore_sdk.models.analysis_contrast_cell.AnalysisContrastCell(
+                                        sign = 'positive', 
+                                        term = '', 
+                                        term_type = 'categorical', 
+                                        level = '', 
+                                        label = '', 
+                                        conditions = [
+                                            neurostore_sdk.models.analysis_contrast_cell_conditions_inner.AnalysisContrastCellConditionsInner(
+                                                name = '', 
+                                                kind = '', 
+                                                atoms = [
+                                                    ''
+                                                    ], )
+                                            ], 
+                                        groups = [
+                                            neurostore_sdk.models.analysis_contrast_cell_groups_inner.AnalysisContrastCellGroupsInner(
+                                                name = '', 
+                                                healthy = True, 
+                                                medical_condition = [
+                                                    ''
+                                                    ], )
+                                            ], 
+                                        timepoints = [
+                                            ''
+                                            ], 
+                                        arms = [
+                                            ''
+                                            ], 
+                                        regions = [
+                                            ''
+                                            ], 
+                                        covariate = '', )
+                                    ], 
                                 groups = 'between', 
                                 positive = neurostore_sdk.models.analysis_features_contrast_positive.AnalysisFeaturesContrastPositive(
                                     name = [

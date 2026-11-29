@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from neurostore_sdk.models.analysis_query_ids import AnalysisQueryIds
 from neurostore_sdk.models.analysis_query_strings import AnalysisQueryStrings
@@ -34,10 +34,9 @@ class AnalysisQueryNormalizedIdsOneOf(BaseModel):
     ids: Optional[AnalysisQueryStrings] = None
     all: Optional[AnalysisQueryIds] = None
     var_none: Optional[AnalysisQueryIds] = Field(default=None, alias="none")
-    descendants: Optional[StrictBool] = Field(default=True, description="Whether an id also matches the terms below it in its vocabulary.")
     when_unmapped: Optional[StrictStr] = 'exclude'
     when_silent: Optional[AnalysisQueryWhenSilent] = AnalysisQueryWhenSilent.EXCLUDE
-    __properties: ClassVar[List[str]] = ["ids", "all", "none", "descendants", "when_unmapped", "when_silent"]
+    __properties: ClassVar[List[str]] = ["ids", "all", "none", "when_unmapped", "when_silent"]
 
     @field_validator('when_unmapped')
     def when_unmapped_validate_enum(cls, value):
@@ -111,7 +110,6 @@ class AnalysisQueryNormalizedIdsOneOf(BaseModel):
             "ids": AnalysisQueryStrings.from_dict(obj["ids"]) if obj.get("ids") is not None else None,
             "all": AnalysisQueryIds.from_dict(obj["all"]) if obj.get("all") is not None else None,
             "none": AnalysisQueryIds.from_dict(obj["none"]) if obj.get("none") is not None else None,
-            "descendants": obj.get("descendants") if obj.get("descendants") is not None else True,
             "when_unmapped": obj.get("when_unmapped") if obj.get("when_unmapped") is not None else 'exclude',
             "when_silent": obj.get("when_silent") if obj.get("when_silent") is not None else AnalysisQueryWhenSilent.EXCLUDE
         })

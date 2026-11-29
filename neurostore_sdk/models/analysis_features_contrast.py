@@ -18,10 +18,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from neurostore_sdk.models.analysis_contrast_cell import AnalysisContrastCell
 from neurostore_sdk.models.analysis_features_contrast_key import AnalysisFeaturesContrastKey
 from neurostore_sdk.models.analysis_features_contrast_positive import AnalysisFeaturesContrastPositive
+from neurostore_sdk.models.analysis_features_contrast_shared import AnalysisFeaturesContrastShared
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,12 +33,16 @@ class AnalysisFeaturesContrast(BaseModel):
     AnalysisFeaturesContrast
     """ # noqa: E501
     key: Optional[AnalysisFeaturesContrastKey] = None
-    set: Optional[AnalysisFeaturesContrastKey] = None
     kind: Optional[StrictStr] = None
+    measure: Optional[StrictStr] = None
+    baseline_type: Optional[StrictStr] = None
+    direction: Optional[StrictStr] = None
+    shared: Optional[AnalysisFeaturesContrastShared] = None
+    cells: Optional[List[AnalysisContrastCell]] = Field(default=None, description="The cells of the effect, resolved from the record: which way each entered the contrast, the model term and level, and what the level carries. ")
     groups: Optional[StrictStr] = None
     positive: Optional[AnalysisFeaturesContrastPositive] = None
     negative: Optional[AnalysisFeaturesContrastPositive] = None
-    __properties: ClassVar[List[str]] = ["key", "set", "kind", "groups", "positive", "negative"]
+    __properties: ClassVar[List[str]] = ["key", "kind", "measure", "baseline_type", "direction", "shared", "cells", "groups", "positive", "negative"]
 
     @field_validator('groups')
     def groups_validate_enum(cls, value):
@@ -89,9 +95,15 @@ class AnalysisFeaturesContrast(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of key
         if self.key is not None:
             _dict['key'] = self.key.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of set
-        if self.set is not None:
-            _dict['set'] = self.set.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shared
+        if self.shared is not None:
+            _dict['shared'] = self.shared.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in cells (list)
+        _items = []
+        if self.cells is not None:
+            for _item_cells in self.cells:
+                _items.append(_item_cells.to_dict() if _item_cells is not None else None)
+            _dict['cells'] = _items
         # override the default output from pydantic by calling `to_dict()` of positive
         if self.positive is not None:
             _dict['positive'] = self.positive.to_dict()
@@ -111,8 +123,12 @@ class AnalysisFeaturesContrast(BaseModel):
 
         _obj = cls.model_validate({
             "key": AnalysisFeaturesContrastKey.from_dict(obj["key"]) if obj.get("key") is not None else None,
-            "set": AnalysisFeaturesContrastKey.from_dict(obj["set"]) if obj.get("set") is not None else None,
             "kind": obj.get("kind"),
+            "measure": obj.get("measure"),
+            "baseline_type": obj.get("baseline_type"),
+            "direction": obj.get("direction"),
+            "shared": AnalysisFeaturesContrastShared.from_dict(obj["shared"]) if obj.get("shared") is not None else None,
+            "cells": [AnalysisContrastCell.from_dict(_item) for _item in obj["cells"]] if obj.get("cells") is not None else None,
             "groups": obj.get("groups"),
             "positive": AnalysisFeaturesContrastPositive.from_dict(obj["positive"]) if obj.get("positive") is not None else None,
             "negative": AnalysisFeaturesContrastPositive.from_dict(obj["negative"]) if obj.get("negative") is not None else None

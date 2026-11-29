@@ -1,6 +1,6 @@
 # AnalysisQueryNormalizedIds
 
-Ids (an id, or a list of them, any of which may match), as analysis-query-normalized without text. An analysis whose record states the feature but maps none of it is excluded unless `when_unmapped` is `include`. 
+Ids (an id, or a list of them, any of which may match), as analysis-query-normalized without text or descendants: the vocabulary has no hierarchy. An analysis whose record states the feature but maps none of it is excluded unless `when_unmapped` is `include`. 
 
 ## Properties
 
@@ -9,7 +9,6 @@ Name | Type | Description | Notes
 **ids** | [**AnalysisQueryStrings**](AnalysisQueryStrings.md) |  | [optional] 
 **all** | [**AnalysisQueryIds**](AnalysisQueryIds.md) |  | [optional] 
 **var_none** | [**AnalysisQueryIds**](AnalysisQueryIds.md) |  | [optional] 
-**descendants** | **bool** | Whether an id also matches the terms below it in its vocabulary. | [optional] [default to True]
 **when_unmapped** | **str** |  | [optional] [default to 'exclude']
 **when_silent** | [**AnalysisQueryWhenSilent**](AnalysisQueryWhenSilent.md) |  | [optional] [default to AnalysisQueryWhenSilent.EXCLUDE]
 

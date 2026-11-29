@@ -72,9 +72,13 @@ class TestAnnotationRequest(unittest.TestCase):
                         contrast = neurostore_sdk.models.analysis_query_contrast.AnalysisQueryContrast(
                             positive = null, 
                             negative = null, 
+                            shared = neurostore_sdk.models.analysis_query_contrast_shared.AnalysisQueryContrastShared(
+                                facet = null, ), 
                             key = null, 
-                            set = null, 
                             kind = null, 
+                            measure = null, 
+                            baseline_type = null, 
+                            direction = null, 
                             groups = null, ), 
                         design = neurostore_sdk.models.analysis_query_design.AnalysisQueryDesign(
                             allocation = null, 

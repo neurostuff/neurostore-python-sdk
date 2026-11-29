@@ -42,8 +42,8 @@ class AnnotationPipelineExtensionAnalysisQuery(BaseModel):
             return value
 
         for i in value:
-            if i not in set(['medical_condition', 'task', 'contrast', 'contrast_key', 'contrast_set', 'spatial_scope', 'measure_type', 'n']):
-                raise ValueError("each list item must be one of ('medical_condition', 'task', 'contrast', 'contrast_key', 'contrast_set', 'spatial_scope', 'measure_type', 'n')")
+            if i not in set(['medical_condition', 'task', 'contrast', 'contrast_key', 'spatial_scope', 'measure_type', 'n']):
+                raise ValueError("each list item must be one of ('medical_condition', 'task', 'contrast', 'contrast_key', 'spatial_scope', 'measure_type', 'n')")
         return value
 
     model_config = ConfigDict(
