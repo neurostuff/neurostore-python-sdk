@@ -1,6 +1,6 @@
 # AnalysisQueryContrastHeld
 
-Criteria on what the contrast holds fixed: `facet` is a condition atom or kind that both sides' cells carry, that a cell held fixed for both sides carries, or that is true of every condition of the analysis's tasks, and that is not a difference between the sides. 
+Criteria on what the contrast holds fixed: `facet` is a condition atom (never a kind) that both sides' cells carry, that a cell held fixed for both sides carries, or that is true of every condition of the analysis's tasks, and that is not a difference between the sides. 
 
 ## Properties
 

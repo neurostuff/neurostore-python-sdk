@@ -37,7 +37,7 @@ class AnalysisQueryResultResultsInnerAnalysesInner(BaseModel):
     has_coordinates: Optional[StrictBool] = Field(default=None, description="With `features`, whether the analysis has coordinates.")
     config_id: Optional[StrictStr] = Field(default=None, description="With `features`, the pipeline config of the record they were read from.")
     updated_at: Optional[datetime] = Field(default=None, description="With `features`, when they were last written. Every re-ingest of the paper rewrites them, changed or not. ")
-    features: Optional[AnalysisFeatures] = None
+    features: Optional[List[AnalysisFeatures]] = Field(default=None, description="One item for each of the analysis's rows, ordered by the record analysis's local id. ")
     __properties: ClassVar[List[str]] = ["id", "name", "matched_by", "role", "has_coordinates", "config_id", "updated_at", "features"]
 
     @field_validator('matched_by')
@@ -89,9 +89,12 @@ class AnalysisQueryResultResultsInnerAnalysesInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of features
+        # override the default output from pydantic by calling `to_dict()` of each item in features (list)
+        _items = []
         if self.features is not None:
-            _dict['features'] = self.features.to_dict()
+            for _item_features in self.features:
+                _items.append(_item_features.to_dict() if _item_features is not None else None)
+            _dict['features'] = _items
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
@@ -131,7 +134,7 @@ class AnalysisQueryResultResultsInnerAnalysesInner(BaseModel):
             "has_coordinates": obj.get("has_coordinates"),
             "config_id": obj.get("config_id"),
             "updated_at": obj.get("updated_at"),
-            "features": AnalysisFeatures.from_dict(obj["features"]) if obj.get("features") is not None else None
+            "features": [AnalysisFeatures.from_dict(_item) for _item in obj["features"]] if obj.get("features") is not None else None
         })
         return _obj
 

@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **held** | [**AnalysisQueryContrastHeld**](AnalysisQueryContrastHeld.md) |  | [optional] 
 **key** | [**AnalysisQueryNormalizedIds**](AnalysisQueryNormalizedIds.md) |  | [optional] 
 **kind** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
-**measure** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
 **baseline_type** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
 **direction** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
 **groups** | [**AnalysisQueryText**](AnalysisQueryText.md) |  | [optional] 

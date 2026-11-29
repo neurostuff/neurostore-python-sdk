@@ -42,7 +42,6 @@ class TestAnalysisQueryContrast(unittest.TestCase):
                     facet = null, ),
                 key = None,
                 kind = None,
-                measure = None,
                 baseline_type = None,
                 direction = None,
                 groups = None

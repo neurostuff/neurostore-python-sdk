@@ -34,7 +34,6 @@ class AnalysisFeaturesContrast(BaseModel):
     """ # noqa: E501
     key: Optional[AnalysisFeaturesContrastKey] = None
     kind: Optional[StrictStr] = None
-    measure: Optional[StrictStr] = None
     baseline_type: Optional[StrictStr] = None
     direction: Optional[StrictStr] = None
     held: Optional[AnalysisFeaturesContrastHeld] = None
@@ -42,7 +41,7 @@ class AnalysisFeaturesContrast(BaseModel):
     groups: Optional[StrictStr] = None
     positive: Optional[AnalysisFeaturesContrastPositive] = None
     negative: Optional[AnalysisFeaturesContrastPositive] = None
-    __properties: ClassVar[List[str]] = ["key", "kind", "measure", "baseline_type", "direction", "held", "cells", "groups", "positive", "negative"]
+    __properties: ClassVar[List[str]] = ["key", "kind", "baseline_type", "direction", "held", "cells", "groups", "positive", "negative"]
 
     @field_validator('groups')
     def groups_validate_enum(cls, value):
@@ -124,7 +123,6 @@ class AnalysisFeaturesContrast(BaseModel):
         _obj = cls.model_validate({
             "key": AnalysisFeaturesContrastKey.from_dict(obj["key"]) if obj.get("key") is not None else None,
             "kind": obj.get("kind"),
-            "measure": obj.get("measure"),
             "baseline_type": obj.get("baseline_type"),
             "direction": obj.get("direction"),
             "held": AnalysisFeaturesContrastHeld.from_dict(obj["held"]) if obj.get("held") is not None else None,

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **has_coordinates** | **bool** | With &#x60;features&#x60;, whether the analysis has coordinates. | [optional] 
 **config_id** | **str** | With &#x60;features&#x60;, the pipeline config of the record they were read from. | [optional] 
 **updated_at** | **datetime** | With &#x60;features&#x60;, when they were last written. Every re-ingest of the paper rewrites them, changed or not.  | [optional] 
-**features** | [**AnalysisFeatures**](AnalysisFeatures.md) |  | [optional] 
+**features** | [**List[AnalysisFeatures]**](AnalysisFeatures.md) | One item for each of the analysis&#39;s rows, ordered by the record analysis&#39;s local id.  | [optional] 
 
 ## Example
 

@@ -74,7 +74,6 @@ class TestAnalysisFeatures(unittest.TestCase):
                             ''
                             ], ), 
                     kind = '', 
-                    measure = '', 
                     baseline_type = '', 
                     direction = '', 
                     held = neurostore_sdk.models.analysis_features_contrast_held.AnalysisFeaturesContrastHeld(

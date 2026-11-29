@@ -38,11 +38,10 @@ class AnalysisQueryContrast(BaseModel):
     held: Optional[AnalysisQueryContrastHeld] = None
     key: Optional[AnalysisQueryNormalizedIds] = None
     kind: Optional[AnalysisQueryValue] = None
-    measure: Optional[AnalysisQueryValue] = None
     baseline_type: Optional[AnalysisQueryValue] = None
     direction: Optional[AnalysisQueryValue] = None
     groups: Optional[AnalysisQueryText] = None
-    __properties: ClassVar[List[str]] = ["positive", "negative", "held", "key", "kind", "measure", "baseline_type", "direction", "groups"]
+    __properties: ClassVar[List[str]] = ["positive", "negative", "held", "key", "kind", "baseline_type", "direction", "groups"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,9 +96,6 @@ class AnalysisQueryContrast(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of kind
         if self.kind is not None:
             _dict['kind'] = self.kind.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of measure
-        if self.measure is not None:
-            _dict['measure'] = self.measure.to_dict()
         # override the default output from pydantic by calling `to_dict()` of baseline_type
         if self.baseline_type is not None:
             _dict['baseline_type'] = self.baseline_type.to_dict()
@@ -126,7 +122,6 @@ class AnalysisQueryContrast(BaseModel):
             "held": AnalysisQueryContrastHeld.from_dict(obj["held"]) if obj.get("held") is not None else None,
             "key": AnalysisQueryNormalizedIds.from_dict(obj["key"]) if obj.get("key") is not None else None,
             "kind": AnalysisQueryValue.from_dict(obj["kind"]) if obj.get("kind") is not None else None,
-            "measure": AnalysisQueryValue.from_dict(obj["measure"]) if obj.get("measure") is not None else None,
             "baseline_type": AnalysisQueryValue.from_dict(obj["baseline_type"]) if obj.get("baseline_type") is not None else None,
             "direction": AnalysisQueryValue.from_dict(obj["direction"]) if obj.get("direction") is not None else None,
             "groups": AnalysisQueryText.from_dict(obj["groups"]) if obj.get("groups") is not None else None

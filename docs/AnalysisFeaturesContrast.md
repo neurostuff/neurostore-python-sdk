@@ -7,7 +7,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **key** | [**AnalysisFeaturesContrastKey**](AnalysisFeaturesContrastKey.md) |  | [optional] 
 **kind** | **str** |  | [optional] 
-**measure** | **str** |  | [optional] 
 **baseline_type** | **str** |  | [optional] 
 **direction** | **str** |  | [optional] 
 **held** | [**AnalysisFeaturesContrastHeld**](AnalysisFeaturesContrastHeld.md) |  | [optional] 

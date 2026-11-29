@@ -76,7 +76,6 @@ class TestAnnotationRequest(unittest.TestCase):
                                 facet = null, ), 
                             key = null, 
                             kind = null, 
-                            measure = null, 
                             baseline_type = null, 
                             direction = null, 
                             groups = null, ), 
