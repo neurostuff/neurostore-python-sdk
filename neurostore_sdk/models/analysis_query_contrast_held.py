@@ -25,9 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AnalysisQueryContrastShared(BaseModel):
+class AnalysisQueryContrastHeld(BaseModel):
     """
-    Criteria on what both sides of the contrast carry: `facet` is a condition atom or kind that cells on the positive and on the negative side both have. 
+    Criteria on what the contrast holds fixed: `facet` is a condition atom or kind that both sides' cells carry, that a cell held fixed for both sides carries, or that is true of every condition of the analysis's tasks, and that is not a difference between the sides. 
     """ # noqa: E501
     facet: Optional[AnalysisQueryValue] = None
     __properties: ClassVar[List[str]] = ["facet"]
@@ -50,7 +50,7 @@ class AnalysisQueryContrastShared(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AnalysisQueryContrastShared from a JSON string"""
+        """Create an instance of AnalysisQueryContrastHeld from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -77,7 +77,7 @@ class AnalysisQueryContrastShared(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AnalysisQueryContrastShared from a dict"""
+        """Create an instance of AnalysisQueryContrastHeld from a dict"""
         if obj is None:
             return None
 

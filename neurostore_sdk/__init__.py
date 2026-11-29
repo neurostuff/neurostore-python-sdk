@@ -38,9 +38,9 @@ __all__ = [
     "AnalysisFeatures",
     "AnalysisFeaturesAcquisitions",
     "AnalysisFeaturesContrast",
+    "AnalysisFeaturesContrastHeld",
     "AnalysisFeaturesContrastKey",
     "AnalysisFeaturesContrastPositive",
-    "AnalysisFeaturesContrastShared",
     "AnalysisFeaturesCoordinateSets",
     "AnalysisFeaturesDesign",
     "AnalysisFeaturesDetails",
@@ -61,7 +61,7 @@ __all__ = [
     "AnalysisQueryBoolean",
     "AnalysisQueryBooleanOneOf",
     "AnalysisQueryContrast",
-    "AnalysisQueryContrastShared",
+    "AnalysisQueryContrastHeld",
     "AnalysisQueryContrastSide",
     "AnalysisQueryContrastSideOneOf",
     "AnalysisQueryCoordinateSets",
@@ -307,9 +307,9 @@ if _typing.TYPE_CHECKING:
     from neurostore_sdk.models.analysis_features import AnalysisFeatures as AnalysisFeatures
     from neurostore_sdk.models.analysis_features_acquisitions import AnalysisFeaturesAcquisitions as AnalysisFeaturesAcquisitions
     from neurostore_sdk.models.analysis_features_contrast import AnalysisFeaturesContrast as AnalysisFeaturesContrast
+    from neurostore_sdk.models.analysis_features_contrast_held import AnalysisFeaturesContrastHeld as AnalysisFeaturesContrastHeld
     from neurostore_sdk.models.analysis_features_contrast_key import AnalysisFeaturesContrastKey as AnalysisFeaturesContrastKey
     from neurostore_sdk.models.analysis_features_contrast_positive import AnalysisFeaturesContrastPositive as AnalysisFeaturesContrastPositive
-    from neurostore_sdk.models.analysis_features_contrast_shared import AnalysisFeaturesContrastShared as AnalysisFeaturesContrastShared
     from neurostore_sdk.models.analysis_features_coordinate_sets import AnalysisFeaturesCoordinateSets as AnalysisFeaturesCoordinateSets
     from neurostore_sdk.models.analysis_features_design import AnalysisFeaturesDesign as AnalysisFeaturesDesign
     from neurostore_sdk.models.analysis_features_details import AnalysisFeaturesDetails as AnalysisFeaturesDetails
@@ -330,7 +330,7 @@ if _typing.TYPE_CHECKING:
     from neurostore_sdk.models.analysis_query_boolean import AnalysisQueryBoolean as AnalysisQueryBoolean
     from neurostore_sdk.models.analysis_query_boolean_one_of import AnalysisQueryBooleanOneOf as AnalysisQueryBooleanOneOf
     from neurostore_sdk.models.analysis_query_contrast import AnalysisQueryContrast as AnalysisQueryContrast
-    from neurostore_sdk.models.analysis_query_contrast_shared import AnalysisQueryContrastShared as AnalysisQueryContrastShared
+    from neurostore_sdk.models.analysis_query_contrast_held import AnalysisQueryContrastHeld as AnalysisQueryContrastHeld
     from neurostore_sdk.models.analysis_query_contrast_side import AnalysisQueryContrastSide as AnalysisQueryContrastSide
     from neurostore_sdk.models.analysis_query_contrast_side_one_of import AnalysisQueryContrastSideOneOf as AnalysisQueryContrastSideOneOf
     from neurostore_sdk.models.analysis_query_coordinate_sets import AnalysisQueryCoordinateSets as AnalysisQueryCoordinateSets
@@ -571,9 +571,9 @@ else:
         "AnalysisFeatures": ".models.analysis_features",
         "AnalysisFeaturesAcquisitions": ".models.analysis_features_acquisitions",
         "AnalysisFeaturesContrast": ".models.analysis_features_contrast",
+        "AnalysisFeaturesContrastHeld": ".models.analysis_features_contrast_held",
         "AnalysisFeaturesContrastKey": ".models.analysis_features_contrast_key",
         "AnalysisFeaturesContrastPositive": ".models.analysis_features_contrast_positive",
-        "AnalysisFeaturesContrastShared": ".models.analysis_features_contrast_shared",
         "AnalysisFeaturesCoordinateSets": ".models.analysis_features_coordinate_sets",
         "AnalysisFeaturesDesign": ".models.analysis_features_design",
         "AnalysisFeaturesDetails": ".models.analysis_features_details",
@@ -594,7 +594,7 @@ else:
         "AnalysisQueryBoolean": ".models.analysis_query_boolean",
         "AnalysisQueryBooleanOneOf": ".models.analysis_query_boolean_one_of",
         "AnalysisQueryContrast": ".models.analysis_query_contrast",
-        "AnalysisQueryContrastShared": ".models.analysis_query_contrast_shared",
+        "AnalysisQueryContrastHeld": ".models.analysis_query_contrast_held",
         "AnalysisQueryContrastSide": ".models.analysis_query_contrast_side",
         "AnalysisQueryContrastSideOneOf": ".models.analysis_query_contrast_side_one_of",
         "AnalysisQueryCoordinateSets": ".models.analysis_query_coordinate_sets",

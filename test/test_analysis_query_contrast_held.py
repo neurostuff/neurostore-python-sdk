@@ -15,10 +15,10 @@
 
 import unittest
 
-from neurostore_sdk.models.analysis_features_contrast_shared import AnalysisFeaturesContrastShared
+from neurostore_sdk.models.analysis_query_contrast_held import AnalysisQueryContrastHeld
 
-class TestAnalysisFeaturesContrastShared(unittest.TestCase):
-    """AnalysisFeaturesContrastShared unit test stubs"""
+class TestAnalysisQueryContrastHeld(unittest.TestCase):
+    """AnalysisQueryContrastHeld unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,27 +26,25 @@ class TestAnalysisFeaturesContrastShared(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> AnalysisFeaturesContrastShared:
-        """Test AnalysisFeaturesContrastShared
+    def make_instance(self, include_optional) -> AnalysisQueryContrastHeld:
+        """Test AnalysisQueryContrastHeld
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `AnalysisFeaturesContrastShared`
+        # uncomment below to create an instance of `AnalysisQueryContrastHeld`
         """
-        model = AnalysisFeaturesContrastShared()
+        model = AnalysisQueryContrastHeld()
         if include_optional:
-            return AnalysisFeaturesContrastShared(
-                facet = [
-                    ''
-                    ]
+            return AnalysisQueryContrastHeld(
+                facet = None
             )
         else:
-            return AnalysisFeaturesContrastShared(
+            return AnalysisQueryContrastHeld(
         )
         """
 
-    def testAnalysisFeaturesContrastShared(self):
-        """Test AnalysisFeaturesContrastShared"""
+    def testAnalysisQueryContrastHeld(self):
+        """Test AnalysisQueryContrastHeld"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

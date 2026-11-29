@@ -24,9 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AnalysisFeaturesContrastShared(BaseModel):
+class AnalysisFeaturesContrastHeld(BaseModel):
     """
-    AnalysisFeaturesContrastShared
+    AnalysisFeaturesContrastHeld
     """ # noqa: E501
     facet: Optional[List[StrictStr]] = None
     __properties: ClassVar[List[str]] = ["facet"]
@@ -49,7 +49,7 @@ class AnalysisFeaturesContrastShared(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AnalysisFeaturesContrastShared from a JSON string"""
+        """Create an instance of AnalysisFeaturesContrastHeld from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -73,7 +73,7 @@ class AnalysisFeaturesContrastShared(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AnalysisFeaturesContrastShared from a dict"""
+        """Create an instance of AnalysisFeaturesContrastHeld from a dict"""
         if obj is None:
             return None
 

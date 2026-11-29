@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **measure** | **str** |  | [optional] 
 **baseline_type** | **str** |  | [optional] 
 **direction** | **str** |  | [optional] 
-**shared** | [**AnalysisFeaturesContrastShared**](AnalysisFeaturesContrastShared.md) |  | [optional] 
+**held** | [**AnalysisFeaturesContrastHeld**](AnalysisFeaturesContrastHeld.md) |  | [optional] 
 **cells** | [**List[AnalysisContrastCell]**](AnalysisContrastCell.md) | The cells of the effect, resolved from the record: which way each entered the contrast, the model term and level, and what the level carries.  | [optional] 
 **groups** | **str** |  | [optional] 
 **positive** | [**AnalysisFeaturesContrastPositive**](AnalysisFeaturesContrastPositive.md) |  | [optional] 

@@ -11,9 +11,9 @@ docs/AnalysisContrastCellGroupsInner.md
 docs/AnalysisFeatures.md
 docs/AnalysisFeaturesAcquisitions.md
 docs/AnalysisFeaturesContrast.md
+docs/AnalysisFeaturesContrastHeld.md
 docs/AnalysisFeaturesContrastKey.md
 docs/AnalysisFeaturesContrastPositive.md
-docs/AnalysisFeaturesContrastShared.md
 docs/AnalysisFeaturesCoordinateSets.md
 docs/AnalysisFeaturesDesign.md
 docs/AnalysisFeaturesDetails.md
@@ -34,7 +34,7 @@ docs/AnalysisQueryAcquisitions.md
 docs/AnalysisQueryBoolean.md
 docs/AnalysisQueryBooleanOneOf.md
 docs/AnalysisQueryContrast.md
-docs/AnalysisQueryContrastShared.md
+docs/AnalysisQueryContrastHeld.md
 docs/AnalysisQueryContrastSide.md
 docs/AnalysisQueryContrastSideOneOf.md
 docs/AnalysisQueryCoordinateSets.md
@@ -271,9 +271,9 @@ neurostore_sdk/models/analysis_contrast_cell_groups_inner.py
 neurostore_sdk/models/analysis_features.py
 neurostore_sdk/models/analysis_features_acquisitions.py
 neurostore_sdk/models/analysis_features_contrast.py
+neurostore_sdk/models/analysis_features_contrast_held.py
 neurostore_sdk/models/analysis_features_contrast_key.py
 neurostore_sdk/models/analysis_features_contrast_positive.py
-neurostore_sdk/models/analysis_features_contrast_shared.py
 neurostore_sdk/models/analysis_features_coordinate_sets.py
 neurostore_sdk/models/analysis_features_design.py
 neurostore_sdk/models/analysis_features_details.py
@@ -294,7 +294,7 @@ neurostore_sdk/models/analysis_query_acquisitions.py
 neurostore_sdk/models/analysis_query_boolean.py
 neurostore_sdk/models/analysis_query_boolean_one_of.py
 neurostore_sdk/models/analysis_query_contrast.py
-neurostore_sdk/models/analysis_query_contrast_shared.py
+neurostore_sdk/models/analysis_query_contrast_held.py
 neurostore_sdk/models/analysis_query_contrast_side.py
 neurostore_sdk/models/analysis_query_contrast_side_one_of.py
 neurostore_sdk/models/analysis_query_coordinate_sets.py
@@ -526,9 +526,9 @@ test/test_analysis_contrast_cell_groups_inner.py
 test/test_analysis_features.py
 test/test_analysis_features_acquisitions.py
 test/test_analysis_features_contrast.py
+test/test_analysis_features_contrast_held.py
 test/test_analysis_features_contrast_key.py
 test/test_analysis_features_contrast_positive.py
-test/test_analysis_features_contrast_shared.py
 test/test_analysis_features_coordinate_sets.py
 test/test_analysis_features_design.py
 test/test_analysis_features_details.py
@@ -549,7 +549,7 @@ test/test_analysis_query_acquisitions.py
 test/test_analysis_query_boolean.py
 test/test_analysis_query_boolean_one_of.py
 test/test_analysis_query_contrast.py
-test/test_analysis_query_contrast_shared.py
+test/test_analysis_query_contrast_held.py
 test/test_analysis_query_contrast_side.py
 test/test_analysis_query_contrast_side_one_of.py
 test/test_analysis_query_coordinate_sets.py

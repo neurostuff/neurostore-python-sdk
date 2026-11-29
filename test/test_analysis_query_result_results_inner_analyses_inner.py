@@ -87,7 +87,7 @@ class TestAnalysisQueryResultResultsInnerAnalysesInner(unittest.TestCase):
                         measure = '', 
                         baseline_type = '', 
                         direction = '', 
-                        shared = neurostore_sdk.models.analysis_features_contrast_shared.AnalysisFeaturesContrastShared(
+                        held = neurostore_sdk.models.analysis_features_contrast_held.AnalysisFeaturesContrastHeld(
                             facet = [
                                 ''
                                 ], ), 

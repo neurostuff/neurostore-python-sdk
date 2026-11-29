@@ -15,10 +15,10 @@
 
 import unittest
 
-from neurostore_sdk.models.analysis_query_contrast_shared import AnalysisQueryContrastShared
+from neurostore_sdk.models.analysis_features_contrast_held import AnalysisFeaturesContrastHeld
 
-class TestAnalysisQueryContrastShared(unittest.TestCase):
-    """AnalysisQueryContrastShared unit test stubs"""
+class TestAnalysisFeaturesContrastHeld(unittest.TestCase):
+    """AnalysisFeaturesContrastHeld unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,25 +26,27 @@ class TestAnalysisQueryContrastShared(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> AnalysisQueryContrastShared:
-        """Test AnalysisQueryContrastShared
+    def make_instance(self, include_optional) -> AnalysisFeaturesContrastHeld:
+        """Test AnalysisFeaturesContrastHeld
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `AnalysisQueryContrastShared`
+        # uncomment below to create an instance of `AnalysisFeaturesContrastHeld`
         """
-        model = AnalysisQueryContrastShared()
+        model = AnalysisFeaturesContrastHeld()
         if include_optional:
-            return AnalysisQueryContrastShared(
-                facet = None
+            return AnalysisFeaturesContrastHeld(
+                facet = [
+                    ''
+                    ]
             )
         else:
-            return AnalysisQueryContrastShared(
+            return AnalysisFeaturesContrastHeld(
         )
         """
 
-    def testAnalysisQueryContrastShared(self):
-        """Test AnalysisQueryContrastShared"""
+    def testAnalysisFeaturesContrastHeld(self):
+        """Test AnalysisFeaturesContrastHeld"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

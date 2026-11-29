@@ -68,7 +68,7 @@ class TestAnnotationPipelineExtension(unittest.TestCase):
                         contrast = neurostore_sdk.models.analysis_query_contrast.AnalysisQueryContrast(
                             positive = null, 
                             negative = null, 
-                            shared = neurostore_sdk.models.analysis_query_contrast_shared.AnalysisQueryContrastShared(
+                            held = neurostore_sdk.models.analysis_query_contrast_held.AnalysisQueryContrastHeld(
                                 facet = null, ), 
                             key = null, 
                             kind = null, 

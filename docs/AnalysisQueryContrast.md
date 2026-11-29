@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **positive** | [**AnalysisQueryContrastSide**](AnalysisQueryContrastSide.md) |  | [optional] 
 **negative** | [**AnalysisQueryContrastSide**](AnalysisQueryContrastSide.md) |  | [optional] 
-**shared** | [**AnalysisQueryContrastShared**](AnalysisQueryContrastShared.md) |  | [optional] 
+**held** | [**AnalysisQueryContrastHeld**](AnalysisQueryContrastHeld.md) |  | [optional] 
 **key** | [**AnalysisQueryNormalizedIds**](AnalysisQueryNormalizedIds.md) |  | [optional] 
 **kind** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
 **measure** | [**AnalysisQueryValue**](AnalysisQueryValue.md) |  | [optional] 
