@@ -156,6 +156,7 @@ docs/PipelineList.md
 docs/PipelineRunProvenance.md
 docs/PipelineRunProvenanceSchema.md
 docs/PipelineStudyResult.md
+docs/PipelineStudyResultFileInputs.md
 docs/PipelineStudyResultList.md
 docs/PipelineStudyResultPost.md
 docs/PipelineStudyResultSearch.md
@@ -411,6 +412,7 @@ neurostore_sdk/models/pipeline_list.py
 neurostore_sdk/models/pipeline_run_provenance.py
 neurostore_sdk/models/pipeline_run_provenance_schema.py
 neurostore_sdk/models/pipeline_study_result.py
+neurostore_sdk/models/pipeline_study_result_file_inputs.py
 neurostore_sdk/models/pipeline_study_result_list.py
 neurostore_sdk/models/pipeline_study_result_post.py
 neurostore_sdk/models/pipeline_study_result_search.py
@@ -661,6 +663,7 @@ test/test_pipeline_list.py
 test/test_pipeline_run_provenance.py
 test/test_pipeline_run_provenance_schema.py
 test/test_pipeline_study_result.py
+test/test_pipeline_study_result_file_inputs.py
 test/test_pipeline_study_result_list.py
 test/test_pipeline_study_result_post.py
 test/test_pipeline_study_result_search.py

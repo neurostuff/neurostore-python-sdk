@@ -183,6 +183,7 @@ __all__ = [
     "PipelineRunProvenance",
     "PipelineRunProvenanceSchema",
     "PipelineStudyResult",
+    "PipelineStudyResultFileInputs",
     "PipelineStudyResultList",
     "PipelineStudyResultPost",
     "PipelineStudyResultSearch",
@@ -447,6 +448,7 @@ if _typing.TYPE_CHECKING:
     from neurostore_sdk.models.pipeline_run_provenance import PipelineRunProvenance as PipelineRunProvenance
     from neurostore_sdk.models.pipeline_run_provenance_schema import PipelineRunProvenanceSchema as PipelineRunProvenanceSchema
     from neurostore_sdk.models.pipeline_study_result import PipelineStudyResult as PipelineStudyResult
+    from neurostore_sdk.models.pipeline_study_result_file_inputs import PipelineStudyResultFileInputs as PipelineStudyResultFileInputs
     from neurostore_sdk.models.pipeline_study_result_list import PipelineStudyResultList as PipelineStudyResultList
     from neurostore_sdk.models.pipeline_study_result_post import PipelineStudyResultPost as PipelineStudyResultPost
     from neurostore_sdk.models.pipeline_study_result_search import PipelineStudyResultSearch as PipelineStudyResultSearch
@@ -706,6 +708,7 @@ else:
         "PipelineRunProvenance": ".models.pipeline_run_provenance",
         "PipelineRunProvenanceSchema": ".models.pipeline_run_provenance_schema",
         "PipelineStudyResult": ".models.pipeline_study_result",
+        "PipelineStudyResultFileInputs": ".models.pipeline_study_result_file_inputs",
         "PipelineStudyResultList": ".models.pipeline_study_result_list",
         "PipelineStudyResultPost": ".models.pipeline_study_result_post",
         "PipelineStudyResultSearch": ".models.pipeline_study_result_search",

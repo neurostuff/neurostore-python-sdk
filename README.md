@@ -361,6 +361,7 @@ Class | Method | HTTP request | Description
  - [PipelineRunProvenance](docs/PipelineRunProvenance.md)
  - [PipelineRunProvenanceSchema](docs/PipelineRunProvenanceSchema.md)
  - [PipelineStudyResult](docs/PipelineStudyResult.md)
+ - [PipelineStudyResultFileInputs](docs/PipelineStudyResultFileInputs.md)
  - [PipelineStudyResultList](docs/PipelineStudyResultList.md)
  - [PipelineStudyResultPost](docs/PipelineStudyResultPost.md)
  - [PipelineStudyResultSearch](docs/PipelineStudyResultSearch.md)

@@ -19,8 +19,9 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from neurostore_sdk.models.pipeline_study_result_file_inputs import PipelineStudyResultFileInputs
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,10 +35,11 @@ class PipelineStudyResult(BaseModel):
     base_study_id: Optional[StrictStr] = None
     config_id: Optional[StrictStr] = None
     date_executed: Optional[datetime] = None
-    file_inputs: Optional[Dict[str, Any]] = None
+    file_inputs: Optional[PipelineStudyResultFileInputs] = None
+    parse_id: Optional[StrictStr] = Field(default=None, description="A stored coordinate parse's own parse_id, or the parse a study_schema extraction record read.")
     result_data: Optional[Dict[str, Any]] = None
     status: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["id", "pipeline_config_id", "base_study_id", "config_id", "date_executed", "file_inputs", "result_data", "status"]
+    __properties: ClassVar[List[str]] = ["id", "pipeline_config_id", "base_study_id", "config_id", "date_executed", "file_inputs", "parse_id", "result_data", "status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -69,6 +71,7 @@ class PipelineStudyResult(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([])
 
@@ -77,6 +80,19 @@ class PipelineStudyResult(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of file_inputs
+        if self.file_inputs is not None:
+            _dict['file_inputs'] = self.file_inputs.to_dict()
+        # set to None if file_inputs (nullable) is None
+        # and model_fields_set contains the field
+        if self.file_inputs is None and "file_inputs" in self.model_fields_set:
+            _dict['file_inputs'] = None
+
+        # set to None if parse_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.parse_id is None and "parse_id" in self.model_fields_set:
+            _dict['parse_id'] = None
+
         return _dict
 
     @classmethod
@@ -94,7 +110,8 @@ class PipelineStudyResult(BaseModel):
             "base_study_id": obj.get("base_study_id"),
             "config_id": obj.get("config_id"),
             "date_executed": obj.get("date_executed"),
-            "file_inputs": obj.get("file_inputs"),
+            "file_inputs": PipelineStudyResultFileInputs.from_dict(obj["file_inputs"]) if obj.get("file_inputs") is not None else None,
+            "parse_id": obj.get("parse_id"),
             "result_data": obj.get("result_data"),
             "status": obj.get("status")
         })

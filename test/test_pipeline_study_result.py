@@ -41,7 +41,8 @@ class TestPipelineStudyResult(unittest.TestCase):
                 base_study_id = '',
                 config_id = '',
                 date_executed = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
-                file_inputs = { },
+                file_inputs = None,
+                parse_id = '',
                 result_data = { },
                 status = ''
             )
