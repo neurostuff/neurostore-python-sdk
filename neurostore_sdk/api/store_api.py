@@ -16316,6 +16316,7 @@ class StoreApi:
         pipeline_config: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline config content. Format: \"PipelineName[:version]:config_path=value\". Examples:   - \"TestPipeline:1.0.0:preprocessing.smoothing=8\" (specific version)   - \"TestPipeline:model.type=linear\" (latest version)  Config path supports array notation with [], regex search with ~, and comparisons with =, >, <, >=, <=. ")] = None,
         feature_display: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline name and optionally version. Format: \"pipeline_name[:version]\". Examples:   - \"TestPipeline\" (all results from pipeline)   - \"TestPipeline:1.0.0\" (results from specific version) Multiple values can be provided to get results from multiple pipelines/versions. ")] = None,
         study_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by base study ID")] = None,
+        parse_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. ")] = None,
         version: Annotated[Optional[StrictStr], Field(description="Filter results by pipeline config version")] = None,
         _request_timeout: Union[
             None,
@@ -16345,6 +16346,8 @@ class StoreApi:
         :type feature_display: List[str]
         :param study_id: Filter results by base study ID
         :type study_id: List[str]
+        :param parse_id: Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. 
+        :type parse_id: List[str]
         :param version: Filter results by pipeline config version
         :type version: str
         :param _request_timeout: timeout setting for this request. If one
@@ -16376,6 +16379,7 @@ class StoreApi:
             pipeline_config=pipeline_config,
             feature_display=feature_display,
             study_id=study_id,
+            parse_id=parse_id,
             version=version,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -16406,6 +16410,7 @@ class StoreApi:
         pipeline_config: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline config content. Format: \"PipelineName[:version]:config_path=value\". Examples:   - \"TestPipeline:1.0.0:preprocessing.smoothing=8\" (specific version)   - \"TestPipeline:model.type=linear\" (latest version)  Config path supports array notation with [], regex search with ~, and comparisons with =, >, <, >=, <=. ")] = None,
         feature_display: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline name and optionally version. Format: \"pipeline_name[:version]\". Examples:   - \"TestPipeline\" (all results from pipeline)   - \"TestPipeline:1.0.0\" (results from specific version) Multiple values can be provided to get results from multiple pipelines/versions. ")] = None,
         study_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by base study ID")] = None,
+        parse_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. ")] = None,
         version: Annotated[Optional[StrictStr], Field(description="Filter results by pipeline config version")] = None,
         _request_timeout: Union[
             None,
@@ -16435,6 +16440,8 @@ class StoreApi:
         :type feature_display: List[str]
         :param study_id: Filter results by base study ID
         :type study_id: List[str]
+        :param parse_id: Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. 
+        :type parse_id: List[str]
         :param version: Filter results by pipeline config version
         :type version: str
         :param _request_timeout: timeout setting for this request. If one
@@ -16466,6 +16473,7 @@ class StoreApi:
             pipeline_config=pipeline_config,
             feature_display=feature_display,
             study_id=study_id,
+            parse_id=parse_id,
             version=version,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -16496,6 +16504,7 @@ class StoreApi:
         pipeline_config: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline config content. Format: \"PipelineName[:version]:config_path=value\". Examples:   - \"TestPipeline:1.0.0:preprocessing.smoothing=8\" (specific version)   - \"TestPipeline:model.type=linear\" (latest version)  Config path supports array notation with [], regex search with ~, and comparisons with =, >, <, >=, <=. ")] = None,
         feature_display: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline name and optionally version. Format: \"pipeline_name[:version]\". Examples:   - \"TestPipeline\" (all results from pipeline)   - \"TestPipeline:1.0.0\" (results from specific version) Multiple values can be provided to get results from multiple pipelines/versions. ")] = None,
         study_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by base study ID")] = None,
+        parse_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. ")] = None,
         version: Annotated[Optional[StrictStr], Field(description="Filter results by pipeline config version")] = None,
         _request_timeout: Union[
             None,
@@ -16525,6 +16534,8 @@ class StoreApi:
         :type feature_display: List[str]
         :param study_id: Filter results by base study ID
         :type study_id: List[str]
+        :param parse_id: Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. 
+        :type parse_id: List[str]
         :param version: Filter results by pipeline config version
         :type version: str
         :param _request_timeout: timeout setting for this request. If one
@@ -16556,6 +16567,7 @@ class StoreApi:
             pipeline_config=pipeline_config,
             feature_display=feature_display,
             study_id=study_id,
+            parse_id=parse_id,
             version=version,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -16581,6 +16593,7 @@ class StoreApi:
         pipeline_config,
         feature_display,
         study_id,
+        parse_id,
         version,
         _request_auth,
         _content_type,
@@ -16595,6 +16608,7 @@ class StoreApi:
             'pipeline_config': 'multi',
             'feature_display': 'multi',
             'study_id': 'multi',
+            'parse_id': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -16631,6 +16645,10 @@ class StoreApi:
         if study_id is not None:
             
             _query_params.append(('study_id', study_id))
+            
+        if parse_id is not None:
+            
+            _query_params.append(('parse_id', parse_id))
             
         if version is not None:
             
@@ -17466,6 +17484,7 @@ class StoreApi:
         pipeline_config: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline config content. Format: \"PipelineName[:version]:config_path=value\". Examples:   - \"TestPipeline:1.0.0:preprocessing.smoothing=8\" (specific version)   - \"TestPipeline:model.type=linear\" (latest version)  Config path supports array notation with [], regex search with ~, and comparisons with =, >, <, >=, <=. ")] = None,
         feature_display: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline name and optionally version. Format: \"pipeline_name[:version]\". Examples:   - \"TestPipeline\" (all results from pipeline)   - \"TestPipeline:1.0.0\" (results from specific version) Multiple values can be provided to get results from multiple pipelines/versions. ")] = None,
         study_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by base study ID")] = None,
+        parse_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. ")] = None,
         version: Annotated[Optional[StrictStr], Field(description="Filter results by pipeline config version")] = None,
         pipeline_study_result_post: Optional[PipelineStudyResultPost] = None,
         _request_timeout: Union[
@@ -17496,6 +17515,8 @@ class StoreApi:
         :type feature_display: List[str]
         :param study_id: Filter results by base study ID
         :type study_id: List[str]
+        :param parse_id: Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. 
+        :type parse_id: List[str]
         :param version: Filter results by pipeline config version
         :type version: str
         :param pipeline_study_result_post:
@@ -17529,6 +17550,7 @@ class StoreApi:
             pipeline_config=pipeline_config,
             feature_display=feature_display,
             study_id=study_id,
+            parse_id=parse_id,
             version=version,
             pipeline_study_result_post=pipeline_study_result_post,
             _request_auth=_request_auth,
@@ -17561,6 +17583,7 @@ class StoreApi:
         pipeline_config: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline config content. Format: \"PipelineName[:version]:config_path=value\". Examples:   - \"TestPipeline:1.0.0:preprocessing.smoothing=8\" (specific version)   - \"TestPipeline:model.type=linear\" (latest version)  Config path supports array notation with [], regex search with ~, and comparisons with =, >, <, >=, <=. ")] = None,
         feature_display: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline name and optionally version. Format: \"pipeline_name[:version]\". Examples:   - \"TestPipeline\" (all results from pipeline)   - \"TestPipeline:1.0.0\" (results from specific version) Multiple values can be provided to get results from multiple pipelines/versions. ")] = None,
         study_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by base study ID")] = None,
+        parse_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. ")] = None,
         version: Annotated[Optional[StrictStr], Field(description="Filter results by pipeline config version")] = None,
         pipeline_study_result_post: Optional[PipelineStudyResultPost] = None,
         _request_timeout: Union[
@@ -17591,6 +17614,8 @@ class StoreApi:
         :type feature_display: List[str]
         :param study_id: Filter results by base study ID
         :type study_id: List[str]
+        :param parse_id: Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. 
+        :type parse_id: List[str]
         :param version: Filter results by pipeline config version
         :type version: str
         :param pipeline_study_result_post:
@@ -17624,6 +17649,7 @@ class StoreApi:
             pipeline_config=pipeline_config,
             feature_display=feature_display,
             study_id=study_id,
+            parse_id=parse_id,
             version=version,
             pipeline_study_result_post=pipeline_study_result_post,
             _request_auth=_request_auth,
@@ -17656,6 +17682,7 @@ class StoreApi:
         pipeline_config: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline config content. Format: \"PipelineName[:version]:config_path=value\". Examples:   - \"TestPipeline:1.0.0:preprocessing.smoothing=8\" (specific version)   - \"TestPipeline:model.type=linear\" (latest version)  Config path supports array notation with [], regex search with ~, and comparisons with =, >, <, >=, <=. ")] = None,
         feature_display: Annotated[Optional[List[StrictStr]], Field(description="Filter results by pipeline name and optionally version. Format: \"pipeline_name[:version]\". Examples:   - \"TestPipeline\" (all results from pipeline)   - \"TestPipeline:1.0.0\" (results from specific version) Multiple values can be provided to get results from multiple pipelines/versions. ")] = None,
         study_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by base study ID")] = None,
+        parse_id: Annotated[Optional[List[StrictStr]], Field(description="Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. ")] = None,
         version: Annotated[Optional[StrictStr], Field(description="Filter results by pipeline config version")] = None,
         pipeline_study_result_post: Optional[PipelineStudyResultPost] = None,
         _request_timeout: Union[
@@ -17686,6 +17713,8 @@ class StoreApi:
         :type feature_display: List[str]
         :param study_id: Filter results by base study ID
         :type study_id: List[str]
+        :param parse_id: Filter results by coordinate parse: a stored parse (its own parse_id) and the extraction records read from it. 
+        :type parse_id: List[str]
         :param version: Filter results by pipeline config version
         :type version: str
         :param pipeline_study_result_post:
@@ -17719,6 +17748,7 @@ class StoreApi:
             pipeline_config=pipeline_config,
             feature_display=feature_display,
             study_id=study_id,
+            parse_id=parse_id,
             version=version,
             pipeline_study_result_post=pipeline_study_result_post,
             _request_auth=_request_auth,
@@ -17746,6 +17776,7 @@ class StoreApi:
         pipeline_config,
         feature_display,
         study_id,
+        parse_id,
         version,
         pipeline_study_result_post,
         _request_auth,
@@ -17761,6 +17792,7 @@ class StoreApi:
             'pipeline_config': 'multi',
             'feature_display': 'multi',
             'study_id': 'multi',
+            'parse_id': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -17797,6 +17829,10 @@ class StoreApi:
         if study_id is not None:
             
             _query_params.append(('study_id', study_id))
+            
+        if parse_id is not None:
+            
+            _query_params.append(('parse_id', parse_id))
             
         if version is not None:
             

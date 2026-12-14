@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **base_study_id** | **str** |  | [optional] 
 **config_id** | **str** |  | [optional] 
 **date_executed** | **datetime** |  | [optional] 
-**file_inputs** | **object** |  | [optional] 
+**file_inputs** | [**PipelineStudyResultFileInputs**](PipelineStudyResultFileInputs.md) |  | [optional] 
+**parse_id** | **str** | A stored coordinate parse&#39;s own parse_id, or the parse a study_schema extraction record read. | [optional] [readonly] 
 **result_data** | **object** |  | [optional] 
 **status** | **str** |  | [optional] 
 
