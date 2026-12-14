@@ -110,6 +110,7 @@ class StoreApi:
         record_type: Annotated[Optional[StrictStr], Field(description="the record's collection, as in its path (e.g. projects, studies)")] = None,
         record_id: Annotated[Optional[List[StrictStr]], Field(description="one or more record ids")] = None,
         push_id: Annotated[Optional[StrictStr], Field(description="the Neurostore-Push header the writes carried")] = None,
+        channel: Annotated[Optional[List[StrictStr]], Field(description="the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user's own sign-in, as the website uses.")] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -127,7 +128,7 @@ class StoreApi:
     ) -> AgentActivityList:
         """List your agent activity
 
-        The writes made with your agent tokens and API keys, newest first: when, which record, the verified channel (agent-app, on-behalf-of or api-key) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
+        Your writes, newest first: by default those made with your agent tokens and API keys, and with channel=browser those made in the browser. For each, when, which record, the verified channel (agent-app, on-behalf-of, api-key or browser) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
 
         :param record_type: the record's collection, as in its path (e.g. projects, studies)
         :type record_type: str
@@ -135,6 +136,8 @@ class StoreApi:
         :type record_id: List[str]
         :param push_id: the Neurostore-Push header the writes carried
         :type push_id: str
+        :param channel: the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user's own sign-in, as the website uses.
+        :type channel: List[str]
         :param page:
         :type page: int
         :param page_size:
@@ -165,6 +168,7 @@ class StoreApi:
             record_type=record_type,
             record_id=record_id,
             push_id=push_id,
+            channel=channel,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -193,6 +197,7 @@ class StoreApi:
         record_type: Annotated[Optional[StrictStr], Field(description="the record's collection, as in its path (e.g. projects, studies)")] = None,
         record_id: Annotated[Optional[List[StrictStr]], Field(description="one or more record ids")] = None,
         push_id: Annotated[Optional[StrictStr], Field(description="the Neurostore-Push header the writes carried")] = None,
+        channel: Annotated[Optional[List[StrictStr]], Field(description="the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user's own sign-in, as the website uses.")] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -210,7 +215,7 @@ class StoreApi:
     ) -> ApiResponse[AgentActivityList]:
         """List your agent activity
 
-        The writes made with your agent tokens and API keys, newest first: when, which record, the verified channel (agent-app, on-behalf-of or api-key) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
+        Your writes, newest first: by default those made with your agent tokens and API keys, and with channel=browser those made in the browser. For each, when, which record, the verified channel (agent-app, on-behalf-of, api-key or browser) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
 
         :param record_type: the record's collection, as in its path (e.g. projects, studies)
         :type record_type: str
@@ -218,6 +223,8 @@ class StoreApi:
         :type record_id: List[str]
         :param push_id: the Neurostore-Push header the writes carried
         :type push_id: str
+        :param channel: the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user's own sign-in, as the website uses.
+        :type channel: List[str]
         :param page:
         :type page: int
         :param page_size:
@@ -248,6 +255,7 @@ class StoreApi:
             record_type=record_type,
             record_id=record_id,
             push_id=push_id,
+            channel=channel,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -276,6 +284,7 @@ class StoreApi:
         record_type: Annotated[Optional[StrictStr], Field(description="the record's collection, as in its path (e.g. projects, studies)")] = None,
         record_id: Annotated[Optional[List[StrictStr]], Field(description="one or more record ids")] = None,
         push_id: Annotated[Optional[StrictStr], Field(description="the Neurostore-Push header the writes carried")] = None,
+        channel: Annotated[Optional[List[StrictStr]], Field(description="the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user's own sign-in, as the website uses.")] = None,
         page: Optional[Annotated[int, Field(strict=True, ge=1)]] = None,
         page_size: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
         _request_timeout: Union[
@@ -293,7 +302,7 @@ class StoreApi:
     ) -> RESTResponseType:
         """List your agent activity
 
-        The writes made with your agent tokens and API keys, newest first: when, which record, the verified channel (agent-app, on-behalf-of or api-key) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
+        Your writes, newest first: by default those made with your agent tokens and API keys, and with channel=browser those made in the browser. For each, when, which record, the verified channel (agent-app, on-behalf-of, api-key or browser) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
 
         :param record_type: the record's collection, as in its path (e.g. projects, studies)
         :type record_type: str
@@ -301,6 +310,8 @@ class StoreApi:
         :type record_id: List[str]
         :param push_id: the Neurostore-Push header the writes carried
         :type push_id: str
+        :param channel: the channels to list; without it, the agent channels (agent-app, on-behalf-of and api-key). browser is the user's own sign-in, as the website uses.
+        :type channel: List[str]
         :param page:
         :type page: int
         :param page_size:
@@ -331,6 +342,7 @@ class StoreApi:
             record_type=record_type,
             record_id=record_id,
             push_id=push_id,
+            channel=channel,
             page=page,
             page_size=page_size,
             _request_auth=_request_auth,
@@ -354,6 +366,7 @@ class StoreApi:
         record_type,
         record_id,
         push_id,
+        channel,
         page,
         page_size,
         _request_auth,
@@ -366,6 +379,7 @@ class StoreApi:
 
         _collection_formats: Dict[str, str] = {
             'record_id': 'multi',
+            'channel': 'multi',
         }
 
         _path_params: Dict[str, str] = {}
@@ -390,6 +404,10 @@ class StoreApi:
         if push_id is not None:
             
             _query_params.append(('push_id', push_id))
+            
+        if channel is not None:
+            
+            _query_params.append(('channel', channel))
             
         if page is not None:
             
@@ -456,7 +474,7 @@ class StoreApi:
     ) -> AgentActivitySummaryList:
         """Summarize agent activity on records
 
-        For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Records no agent wrote are left out. Readable without signing in.
+        For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Browser writes are not counted, and records no agent wrote are left out. Readable without signing in.
 
         :param record_type: (required)
         :type record_type: str
@@ -527,7 +545,7 @@ class StoreApi:
     ) -> ApiResponse[AgentActivitySummaryList]:
         """Summarize agent activity on records
 
-        For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Records no agent wrote are left out. Readable without signing in.
+        For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Browser writes are not counted, and records no agent wrote are left out. Readable without signing in.
 
         :param record_type: (required)
         :type record_type: str
@@ -598,7 +616,7 @@ class StoreApi:
     ) -> RESTResponseType:
         """Summarize agent activity on records
 
-        For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Records no agent wrote are left out. Readable without signing in.
+        For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Browser writes are not counted, and records no agent wrote are left out. Readable without signing in.
 
         :param record_type: (required)
         :type record_type: str
