@@ -30,15 +30,17 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "AgentActivity",
+    "AgentActivityEntry",
+    "AgentActivityList",
+    "AgentActivitySummary",
+    "AgentActivitySummaryList",
+    "AgentDeclared",
     "AnalysisBase",
     "AnalysisCommon",
-    "AnalysisContrastCell",
-    "AnalysisContrastCellConditionsInner",
-    "AnalysisContrastCellGroupsInner",
     "AnalysisFeatures",
     "AnalysisFeaturesAcquisitions",
     "AnalysisFeaturesContrast",
-    "AnalysisFeaturesContrastHeld",
     "AnalysisFeaturesContrastKey",
     "AnalysisFeaturesContrastPositive",
     "AnalysisFeaturesCoordinateSets",
@@ -61,7 +63,6 @@ __all__ = [
     "AnalysisQueryBoolean",
     "AnalysisQueryBooleanOneOf",
     "AnalysisQueryContrast",
-    "AnalysisQueryContrastHeld",
     "AnalysisQueryContrastSide",
     "AnalysisQueryContrastSideOneOf",
     "AnalysisQueryCoordinateSets",
@@ -300,15 +301,17 @@ if _typing.TYPE_CHECKING:
     from neurostore_sdk.exceptions import ApiException as ApiException
     
     # import models into sdk package
+    from neurostore_sdk.models.agent_activity import AgentActivity as AgentActivity
+    from neurostore_sdk.models.agent_activity_entry import AgentActivityEntry as AgentActivityEntry
+    from neurostore_sdk.models.agent_activity_list import AgentActivityList as AgentActivityList
+    from neurostore_sdk.models.agent_activity_summary import AgentActivitySummary as AgentActivitySummary
+    from neurostore_sdk.models.agent_activity_summary_list import AgentActivitySummaryList as AgentActivitySummaryList
+    from neurostore_sdk.models.agent_declared import AgentDeclared as AgentDeclared
     from neurostore_sdk.models.analysis_base import AnalysisBase as AnalysisBase
     from neurostore_sdk.models.analysis_common import AnalysisCommon as AnalysisCommon
-    from neurostore_sdk.models.analysis_contrast_cell import AnalysisContrastCell as AnalysisContrastCell
-    from neurostore_sdk.models.analysis_contrast_cell_conditions_inner import AnalysisContrastCellConditionsInner as AnalysisContrastCellConditionsInner
-    from neurostore_sdk.models.analysis_contrast_cell_groups_inner import AnalysisContrastCellGroupsInner as AnalysisContrastCellGroupsInner
     from neurostore_sdk.models.analysis_features import AnalysisFeatures as AnalysisFeatures
     from neurostore_sdk.models.analysis_features_acquisitions import AnalysisFeaturesAcquisitions as AnalysisFeaturesAcquisitions
     from neurostore_sdk.models.analysis_features_contrast import AnalysisFeaturesContrast as AnalysisFeaturesContrast
-    from neurostore_sdk.models.analysis_features_contrast_held import AnalysisFeaturesContrastHeld as AnalysisFeaturesContrastHeld
     from neurostore_sdk.models.analysis_features_contrast_key import AnalysisFeaturesContrastKey as AnalysisFeaturesContrastKey
     from neurostore_sdk.models.analysis_features_contrast_positive import AnalysisFeaturesContrastPositive as AnalysisFeaturesContrastPositive
     from neurostore_sdk.models.analysis_features_coordinate_sets import AnalysisFeaturesCoordinateSets as AnalysisFeaturesCoordinateSets
@@ -331,7 +334,6 @@ if _typing.TYPE_CHECKING:
     from neurostore_sdk.models.analysis_query_boolean import AnalysisQueryBoolean as AnalysisQueryBoolean
     from neurostore_sdk.models.analysis_query_boolean_one_of import AnalysisQueryBooleanOneOf as AnalysisQueryBooleanOneOf
     from neurostore_sdk.models.analysis_query_contrast import AnalysisQueryContrast as AnalysisQueryContrast
-    from neurostore_sdk.models.analysis_query_contrast_held import AnalysisQueryContrastHeld as AnalysisQueryContrastHeld
     from neurostore_sdk.models.analysis_query_contrast_side import AnalysisQueryContrastSide as AnalysisQueryContrastSide
     from neurostore_sdk.models.analysis_query_contrast_side_one_of import AnalysisQueryContrastSideOneOf as AnalysisQueryContrastSideOneOf
     from neurostore_sdk.models.analysis_query_coordinate_sets import AnalysisQueryCoordinateSets as AnalysisQueryCoordinateSets
@@ -565,15 +567,17 @@ else:
         "ApiKeyError": ".exceptions",
         "ApiAttributeError": ".exceptions",
         "ApiException": ".exceptions",
+        "AgentActivity": ".models.agent_activity",
+        "AgentActivityEntry": ".models.agent_activity_entry",
+        "AgentActivityList": ".models.agent_activity_list",
+        "AgentActivitySummary": ".models.agent_activity_summary",
+        "AgentActivitySummaryList": ".models.agent_activity_summary_list",
+        "AgentDeclared": ".models.agent_declared",
         "AnalysisBase": ".models.analysis_base",
         "AnalysisCommon": ".models.analysis_common",
-        "AnalysisContrastCell": ".models.analysis_contrast_cell",
-        "AnalysisContrastCellConditionsInner": ".models.analysis_contrast_cell_conditions_inner",
-        "AnalysisContrastCellGroupsInner": ".models.analysis_contrast_cell_groups_inner",
         "AnalysisFeatures": ".models.analysis_features",
         "AnalysisFeaturesAcquisitions": ".models.analysis_features_acquisitions",
         "AnalysisFeaturesContrast": ".models.analysis_features_contrast",
-        "AnalysisFeaturesContrastHeld": ".models.analysis_features_contrast_held",
         "AnalysisFeaturesContrastKey": ".models.analysis_features_contrast_key",
         "AnalysisFeaturesContrastPositive": ".models.analysis_features_contrast_positive",
         "AnalysisFeaturesCoordinateSets": ".models.analysis_features_coordinate_sets",
@@ -596,7 +600,6 @@ else:
         "AnalysisQueryBoolean": ".models.analysis_query_boolean",
         "AnalysisQueryBooleanOneOf": ".models.analysis_query_boolean_one_of",
         "AnalysisQueryContrast": ".models.analysis_query_contrast",
-        "AnalysisQueryContrastHeld": ".models.analysis_query_contrast_held",
         "AnalysisQueryContrastSide": ".models.analysis_query_contrast_side",
         "AnalysisQueryContrastSideOneOf": ".models.analysis_query_contrast_side_one_of",
         "AnalysisQueryCoordinateSets": ".models.analysis_query_coordinate_sets",

@@ -18,20 +18,19 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
+from neurostore_sdk.models.agent_activity_summary import AgentActivitySummary
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AnalysisContrastCellGroupsInner(BaseModel):
+class AgentActivitySummaryList(BaseModel):
     """
-    AnalysisContrastCellGroupsInner
+    AgentActivitySummaryList
     """ # noqa: E501
-    name: Optional[StrictStr] = None
-    healthy: Optional[StrictBool] = None
-    medical_condition: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["name", "healthy", "medical_condition"]
+    results: Optional[List[AgentActivitySummary]] = None
+    __properties: ClassVar[List[str]] = ["results"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -51,7 +50,7 @@ class AnalysisContrastCellGroupsInner(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AnalysisContrastCellGroupsInner from a JSON string"""
+        """Create an instance of AgentActivitySummaryList from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -71,16 +70,17 @@ class AnalysisContrastCellGroupsInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if healthy (nullable) is None
-        # and model_fields_set contains the field
-        if self.healthy is None and "healthy" in self.model_fields_set:
-            _dict['healthy'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of each item in results (list)
+        _items = []
+        if self.results is not None:
+            for _item_results in self.results:
+                _items.append(_item_results.to_dict() if _item_results is not None else None)
+            _dict['results'] = _items
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AnalysisContrastCellGroupsInner from a dict"""
+        """Create an instance of AgentActivitySummaryList from a dict"""
         if obj is None:
             return None
 
@@ -88,9 +88,7 @@ class AnalysisContrastCellGroupsInner(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "name": obj.get("name"),
-            "healthy": obj.get("healthy"),
-            "medical_condition": obj.get("medical_condition")
+            "results": [AgentActivitySummary.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None
         })
         return _obj
 

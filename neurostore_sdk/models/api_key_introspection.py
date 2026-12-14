@@ -32,7 +32,8 @@ class ApiKeyIntrospection(BaseModel):
     user: Optional[StrictStr] = Field(default=None, description="the owner's external id")
     name: Optional[StrictStr] = Field(default=None, description="the owner's display name")
     scopes: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = Field(default=None, description="`read` allows GET requests; `write` allows every method.")
-    __properties: ClassVar[List[str]] = ["user", "name", "scopes"]
+    id: Optional[StrictStr] = Field(default=None, description="the key's id, as Compose records it in agent activity")
+    __properties: ClassVar[List[str]] = ["user", "name", "scopes", "id"]
 
     @field_validator('scopes')
     def scopes_validate_enum(cls, value):
@@ -102,7 +103,8 @@ class ApiKeyIntrospection(BaseModel):
         _obj = cls.model_validate({
             "user": obj.get("user"),
             "name": obj.get("name"),
-            "scopes": obj.get("scopes")
+            "scopes": obj.get("scopes"),
+            "id": obj.get("id")
         })
         return _obj
 

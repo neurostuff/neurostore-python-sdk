@@ -40,47 +40,11 @@ class TestAnalysisFeaturesContrast(unittest.TestCase):
                     ids = [
                         ''
                         ], ),
-                kind = '',
-                baseline_type = '',
-                direction = '',
-                held = neurostore_sdk.models.analysis_features_contrast_held.AnalysisFeaturesContrastHeld(
-                    facet = [
+                set = neurostore_sdk.models.analysis_features_contrast_key.AnalysisFeaturesContrastKey(
+                    ids = [
                         ''
                         ], ),
-                cells = [
-                    neurostore_sdk.models.analysis_contrast_cell.AnalysisContrastCell(
-                        sign = 'positive', 
-                        term = '', 
-                        term_type = 'categorical', 
-                        level = '', 
-                        label = '', 
-                        conditions = [
-                            neurostore_sdk.models.analysis_contrast_cell_conditions_inner.AnalysisContrastCellConditionsInner(
-                                name = '', 
-                                kind = '', 
-                                atoms = [
-                                    ''
-                                    ], )
-                            ], 
-                        groups = [
-                            neurostore_sdk.models.analysis_contrast_cell_groups_inner.AnalysisContrastCellGroupsInner(
-                                name = '', 
-                                healthy = True, 
-                                medical_condition = [
-                                    ''
-                                    ], )
-                            ], 
-                        timepoints = [
-                            ''
-                            ], 
-                        arms = [
-                            ''
-                            ], 
-                        regions = [
-                            ''
-                            ], 
-                        covariate = '', )
-                    ],
+                kind = '',
                 groups = 'between',
                 positive = neurostore_sdk.models.analysis_features_contrast_positive.AnalysisFeaturesContrastPositive(
                     name = [

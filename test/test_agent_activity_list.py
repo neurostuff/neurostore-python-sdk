@@ -15,10 +15,10 @@
 
 import unittest
 
-from neurostore_sdk.models.analysis_contrast_cell_groups_inner import AnalysisContrastCellGroupsInner
+from neurostore_sdk.models.agent_activity_list import AgentActivityList
 
-class TestAnalysisContrastCellGroupsInner(unittest.TestCase):
-    """AnalysisContrastCellGroupsInner unit test stubs"""
+class TestAgentActivityList(unittest.TestCase):
+    """AgentActivityList unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,29 +26,29 @@ class TestAnalysisContrastCellGroupsInner(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> AnalysisContrastCellGroupsInner:
-        """Test AnalysisContrastCellGroupsInner
+    def make_instance(self, include_optional) -> AgentActivityList:
+        """Test AgentActivityList
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `AnalysisContrastCellGroupsInner`
+        # uncomment below to create an instance of `AgentActivityList`
         """
-        model = AnalysisContrastCellGroupsInner()
+        model = AgentActivityList()
         if include_optional:
-            return AnalysisContrastCellGroupsInner(
-                name = '',
-                healthy = True,
-                medical_condition = [
-                    ''
-                    ]
+            return AgentActivityList(
+                results = [
+                    null
+                    ],
+                metadata = neurostore_sdk.models.neurostore_studyset_releases_get200_response_metadata.NeurostoreStudysetReleasesGet200ResponseMetadata(
+                    total_count = 56, )
             )
         else:
-            return AnalysisContrastCellGroupsInner(
+            return AgentActivityList(
         )
         """
 
-    def testAnalysisContrastCellGroupsInner(self):
-        """Test AnalysisContrastCellGroupsInner"""
+    def testAgentActivityList(self):
+        """Test AgentActivityList"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

@@ -4,6 +4,8 @@ All URIs are relative to *https://neurostore.org/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**agent_activity_get**](StoreApi.md#agent_activity_get) | **GET** /agent-activity/ | List your agent activity
+[**agent_activity_summaries_get**](StoreApi.md#agent_activity_summaries_get) | **GET** /agent-activity-summaries/ | Summarize agent activity on records
 [**analyses_get**](StoreApi.md#analyses_get) | **GET** /analyses/ | GET list of analyses
 [**analyses_id_delete**](StoreApi.md#analyses_id_delete) | **DELETE** /analyses/{id} | DELETE an analysis
 [**analyses_id_get**](StoreApi.md#analyses_id_get) | **GET** /analyses/{id} | GET an analysis
@@ -96,6 +98,172 @@ Method | HTTP request | Description
 [**users_id_put**](StoreApi.md#users_id_put) | **PUT** /users/{id} | Update Individual Profile
 [**users_post**](StoreApi.md#users_post) | **POST** /users/ | 
 
+
+# **agent_activity_get**
+> AgentActivityList agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, page=page, page_size=page_size)
+
+List your agent activity
+
+The writes made with your agent tokens and API keys, newest first: when, which record, the verified channel (agent-app, on-behalf-of or api-key) and the agent, tool and push the client declared in the Neurostore-Agent, Neurostore-Tool and Neurostore-Push headers. Only your own writes are listed.
+
+### Example
+
+* Bearer Authentication (JSON-Web-Token):
+
+```python
+import neurostore_sdk
+from neurostore_sdk.models.agent_activity_list import AgentActivityList
+from neurostore_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://neurostore.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neurostore_sdk.Configuration(
+    host = "https://neurostore.org/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: JSON-Web-Token
+configuration = neurostore_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with neurostore_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = neurostore_sdk.StoreApi(api_client)
+    record_type = 'record_type_example' # str | the record's collection, as in its path (e.g. projects, studies) (optional)
+    record_id = ['record_id_example'] # List[str] | one or more record ids (optional)
+    push_id = 'push_id_example' # str | the Neurostore-Push header the writes carried (optional)
+    page = 56 # int |  (optional)
+    page_size = 56 # int |  (optional)
+
+    try:
+        # List your agent activity
+        api_response = api_instance.agent_activity_get(record_type=record_type, record_id=record_id, push_id=push_id, page=page, page_size=page_size)
+        print("The response of StoreApi->agent_activity_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling StoreApi->agent_activity_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **record_type** | **str**| the record&#39;s collection, as in its path (e.g. projects, studies) | [optional] 
+ **record_id** | [**List[str]**](str.md)| one or more record ids | [optional] 
+ **push_id** | **str**| the Neurostore-Push header the writes carried | [optional] 
+ **page** | **int**|  | [optional] 
+ **page_size** | **int**|  | [optional] 
+
+### Return type
+
+[**AgentActivityList**](AgentActivityList.md)
+
+### Authorization
+
+[JSON-Web-Token](../README.md#JSON-Web-Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **agent_activity_summaries_get**
+> AgentActivitySummaryList agent_activity_summaries_get(record_type, record_id)
+
+Summarize agent activity on records
+
+For each given record an agent or API key has written, the number of writes and pushes and the first and last write: when, the channel and the declared agent and tool. Records no agent wrote are left out. Readable without signing in.
+
+### Example
+
+* Bearer Authentication (JSON-Web-Token):
+
+```python
+import neurostore_sdk
+from neurostore_sdk.models.agent_activity_summary_list import AgentActivitySummaryList
+from neurostore_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://neurostore.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = neurostore_sdk.Configuration(
+    host = "https://neurostore.org/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: JSON-Web-Token
+configuration = neurostore_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with neurostore_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = neurostore_sdk.StoreApi(api_client)
+    record_type = 'record_type_example' # str | 
+    record_id = ['record_id_example'] # List[str] | 
+
+    try:
+        # Summarize agent activity on records
+        api_response = api_instance.agent_activity_summaries_get(record_type, record_id)
+        print("The response of StoreApi->agent_activity_summaries_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling StoreApi->agent_activity_summaries_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **record_type** | **str**|  | 
+ **record_id** | [**List[str]**](str.md)|  | 
+
+### Return type
+
+[**AgentActivitySummaryList**](AgentActivitySummaryList.md)
+
+### Authorization
+
+[JSON-Web-Token](../README.md#JSON-Web-Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **analyses_get**
 > AnalysisList analyses_get(data_sources=data_sources, sort=sort, page=page, desc=desc, page_size=page_size, paginate=paginate, study=study, role=role, name=name, nested=nested, image_metadata=image_metadata, image_value_summary=image_value_summary)
@@ -525,7 +693,7 @@ Name | Type | Description  | Notes
 
 Select analyses by what their extraction records say
 
-Runs a query over each pipeline analysis's features, read from its paper's latest extraction record. Every criterion is optional and criteria combine with AND; a list means any of its values, and `or` takes sub-queries. Text criteria match whole words, case-insensitively, with `*` for any run of characters and `?` for one; a pattern needs three consecutive letters or digits. A normalized criterion (medical_condition, task) takes `ids`, the terms a normalizer mapped the record's wording to, which match their descendants (a task family its tasks) unless `descendants` is false, and `text`, a pattern over the wording and the terms' labels; either may match. The contrast's identity key (`contrast.key`, study_schema's `contrast_identity`: kind, measure, task, baseline type and direction) takes ids only, with no hierarchy. `contrast.kind` and `contrast.direction` are filters on the contrast's normalized kind and direction. `when_unmapped` decides the analyses whose record states the feature but maps none of it, excluded by default; a healthy group's condition, or a value read as an absence, is silent. An analysis whose record is silent on a criterion does not match it unless the criterion says `when_silent: include`. Nothing is stored. The results are the studies with a selected analysis, a page at a time as on the list endpoints (all of them with `paginate: false`), each with as much as `detail` asks for: its selected analyses, how each matched every normalized criterion, and their features; with `funnel` the response also says what each criterion dropped. An analysis has a row of features for each extraction-record analysis that lists its coordinate sets (usually one, so usually one item in `features`). It matches when any of its rows matches every criterion, and counts once in `analysis_count`, the funnel and the term counts; its `features` list an item for each of its rows. `base_study_ids` or `study_ids` restrict everything to those papers or studies, so an empty query with them returns their analyses' features.
+Runs a query over each pipeline analysis's features, read from its paper's latest extraction record. Every criterion is optional and criteria combine with AND; a list means any of its values, and `or` takes sub-queries. Text criteria match whole words, case-insensitively, with `*` for any run of characters and `?` for one; a pattern needs three consecutive letters or digits. A normalized criterion (medical_condition, task, contrast.key, contrast.set) takes `ids`, the terms a normalizer mapped the record's wording to, which match their descendants (a task family its tasks, a family its contrast keys and sets) unless `descendants` is false, and `text`, a pattern over the wording and the terms' labels; either may match. Contrast keys and sets are directional: a term with `:reversed` is the contrast stated the other way round. `when_unmapped` decides the analyses whose record states the feature but maps none of it, excluded by default; a healthy group's condition, or a value read as an absence, is silent. An analysis whose record is silent on a criterion does not match it unless the criterion says `when_silent: include`. Nothing is stored. The results are the studies with a selected analysis, a page at a time as on the list endpoints (all of them with `paginate: false`), each with as much as `detail` asks for: its selected analyses, how each matched every normalized criterion, and their features; with `funnel` the response also says what each criterion dropped. `base_study_ids` or `study_ids` restrict everything to those papers or studies, so an empty query with them returns their analyses' features.
 
 
 ### Example
@@ -596,7 +764,7 @@ No authorization required
 
 The values an analysis query field takes
 
-Each value of one field across the pipeline analyses' features, with its label, parent, children and synonyms and how many analyses and papers carry it, most common first.
+Each value of one field across the pipeline analyses' features, with its label, parent, children and synonyms and how many analyses and papers carry it, most common first. A directional contrast key or set is listed in each direction it occurs in.
 
 
 ### Example

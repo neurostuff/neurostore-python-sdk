@@ -113,6 +113,8 @@ Class | Method | HTTP request | Description
 *ReviewApi* | [**review_sources_get**](docs/ReviewApi.md#review_sources_get) | **GET** /review/sources/ | List papers loaded for review, with each reviewer&#39;s progress
 *ReviewApi* | [**review_sources_id_bundle_get**](docs/ReviewApi.md#review_sources_id_bundle_get) | **GET** /review/sources/{id}/bundle | Everything the review app needs to open one paper for the caller
 *ReviewApi* | [**review_sources_id_review_put**](docs/ReviewApi.md#review_sources_id_review_put) | **PUT** /review/sources/{id}/review | Start the caller&#39;s review of a paper
+*StoreApi* | [**agent_activity_get**](docs/StoreApi.md#agent_activity_get) | **GET** /agent-activity/ | List your agent activity
+*StoreApi* | [**agent_activity_summaries_get**](docs/StoreApi.md#agent_activity_summaries_get) | **GET** /agent-activity-summaries/ | Summarize agent activity on records
 *StoreApi* | [**analyses_get**](docs/StoreApi.md#analyses_get) | **GET** /analyses/ | GET list of analyses
 *StoreApi* | [**analyses_id_delete**](docs/StoreApi.md#analyses_id_delete) | **DELETE** /analyses/{id} | DELETE an analysis
 *StoreApi* | [**analyses_id_get**](docs/StoreApi.md#analyses_id_get) | **GET** /analyses/{id} | GET an analysis
@@ -208,15 +210,17 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AgentActivity](docs/AgentActivity.md)
+ - [AgentActivityEntry](docs/AgentActivityEntry.md)
+ - [AgentActivityList](docs/AgentActivityList.md)
+ - [AgentActivitySummary](docs/AgentActivitySummary.md)
+ - [AgentActivitySummaryList](docs/AgentActivitySummaryList.md)
+ - [AgentDeclared](docs/AgentDeclared.md)
  - [AnalysisBase](docs/AnalysisBase.md)
  - [AnalysisCommon](docs/AnalysisCommon.md)
- - [AnalysisContrastCell](docs/AnalysisContrastCell.md)
- - [AnalysisContrastCellConditionsInner](docs/AnalysisContrastCellConditionsInner.md)
- - [AnalysisContrastCellGroupsInner](docs/AnalysisContrastCellGroupsInner.md)
  - [AnalysisFeatures](docs/AnalysisFeatures.md)
  - [AnalysisFeaturesAcquisitions](docs/AnalysisFeaturesAcquisitions.md)
  - [AnalysisFeaturesContrast](docs/AnalysisFeaturesContrast.md)
- - [AnalysisFeaturesContrastHeld](docs/AnalysisFeaturesContrastHeld.md)
  - [AnalysisFeaturesContrastKey](docs/AnalysisFeaturesContrastKey.md)
  - [AnalysisFeaturesContrastPositive](docs/AnalysisFeaturesContrastPositive.md)
  - [AnalysisFeaturesCoordinateSets](docs/AnalysisFeaturesCoordinateSets.md)
@@ -239,7 +243,6 @@ Class | Method | HTTP request | Description
  - [AnalysisQueryBoolean](docs/AnalysisQueryBoolean.md)
  - [AnalysisQueryBooleanOneOf](docs/AnalysisQueryBooleanOneOf.md)
  - [AnalysisQueryContrast](docs/AnalysisQueryContrast.md)
- - [AnalysisQueryContrastHeld](docs/AnalysisQueryContrastHeld.md)
  - [AnalysisQueryContrastSide](docs/AnalysisQueryContrastSide.md)
  - [AnalysisQueryContrastSideOneOf](docs/AnalysisQueryContrastSideOneOf.md)
  - [AnalysisQueryCoordinateSets](docs/AnalysisQueryCoordinateSets.md)

@@ -40,7 +40,8 @@ class TestApiKeyIntrospection(unittest.TestCase):
                 name = '',
                 scopes = [
                     'read'
-                    ]
+                    ],
+                id = ''
             )
         else:
             return ApiKeyIntrospection(

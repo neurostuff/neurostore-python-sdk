@@ -18,18 +18,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
+from neurostore_sdk.models.agent_activity import AgentActivity
+from neurostore_sdk.models.neurostore_studyset_releases_get200_response_metadata import NeurostoreStudysetReleasesGet200ResponseMetadata
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AnalysisFeaturesContrastHeld(BaseModel):
+class AgentActivityList(BaseModel):
     """
-    AnalysisFeaturesContrastHeld
+    AgentActivityList
     """ # noqa: E501
-    facet: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["facet"]
+    results: Optional[List[AgentActivity]] = None
+    metadata: Optional[NeurostoreStudysetReleasesGet200ResponseMetadata] = None
+    __properties: ClassVar[List[str]] = ["results", "metadata"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -49,7 +52,7 @@ class AnalysisFeaturesContrastHeld(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AnalysisFeaturesContrastHeld from a JSON string"""
+        """Create an instance of AgentActivityList from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -69,11 +72,20 @@ class AnalysisFeaturesContrastHeld(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in results (list)
+        _items = []
+        if self.results is not None:
+            for _item_results in self.results:
+                _items.append(_item_results.to_dict() if _item_results is not None else None)
+            _dict['results'] = _items
+        # override the default output from pydantic by calling `to_dict()` of metadata
+        if self.metadata is not None:
+            _dict['metadata'] = self.metadata.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AnalysisFeaturesContrastHeld from a dict"""
+        """Create an instance of AgentActivityList from a dict"""
         if obj is None:
             return None
 
@@ -81,7 +93,8 @@ class AnalysisFeaturesContrastHeld(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "facet": obj.get("facet")
+            "results": [AgentActivity.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None,
+            "metadata": NeurostoreStudysetReleasesGet200ResponseMetadata.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None
         })
         return _obj
 

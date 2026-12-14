@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **user** | **str** | the owner&#39;s external id | [optional] 
 **name** | **str** | the owner&#39;s display name | [optional] 
 **scopes** | **List[str]** | &#x60;read&#x60; allows GET requests; &#x60;write&#x60; allows every method. | [optional] 
+**id** | **str** | the key&#39;s id, as Compose records it in agent activity | [optional] 
 
 ## Example
 

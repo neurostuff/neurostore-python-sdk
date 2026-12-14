@@ -18,19 +18,24 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from neurostore_sdk.models.analysis_query_value import AnalysisQueryValue
+from neurostore_sdk.models.agent_activity_entry import AgentActivityEntry
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AnalysisQueryContrastHeld(BaseModel):
+class AgentActivitySummary(BaseModel):
     """
-    Criteria on what the contrast holds fixed: `facet` is a condition atom (never a kind) that both sides' cells carry, that a cell held fixed for both sides carries, or that is true of every condition of the analysis's tasks, and that is not a difference between the sides. 
+    AgentActivitySummary
     """ # noqa: E501
-    facet: Optional[AnalysisQueryValue] = None
-    __properties: ClassVar[List[str]] = ["facet"]
+    record_type: Optional[StrictStr] = None
+    record_id: Optional[StrictStr] = None
+    writes: Optional[StrictInt] = None
+    pushes: Optional[StrictInt] = None
+    first: Optional[AgentActivityEntry] = None
+    last: Optional[AgentActivityEntry] = None
+    __properties: ClassVar[List[str]] = ["record_type", "record_id", "writes", "pushes", "first", "last"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -50,7 +55,7 @@ class AnalysisQueryContrastHeld(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AnalysisQueryContrastHeld from a JSON string"""
+        """Create an instance of AgentActivitySummary from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -70,14 +75,17 @@ class AnalysisQueryContrastHeld(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of facet
-        if self.facet is not None:
-            _dict['facet'] = self.facet.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of first
+        if self.first is not None:
+            _dict['first'] = self.first.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of last
+        if self.last is not None:
+            _dict['last'] = self.last.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AnalysisQueryContrastHeld from a dict"""
+        """Create an instance of AgentActivitySummary from a dict"""
         if obj is None:
             return None
 
@@ -85,7 +93,12 @@ class AnalysisQueryContrastHeld(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "facet": AnalysisQueryValue.from_dict(obj["facet"]) if obj.get("facet") is not None else None
+            "record_type": obj.get("record_type"),
+            "record_id": obj.get("record_id"),
+            "writes": obj.get("writes"),
+            "pushes": obj.get("pushes"),
+            "first": AgentActivityEntry.from_dict(obj["first"]) if obj.get("first") is not None else None,
+            "last": AgentActivityEntry.from_dict(obj["last"]) if obj.get("last") is not None else None
         })
         return _obj
 

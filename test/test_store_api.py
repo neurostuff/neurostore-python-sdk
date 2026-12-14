@@ -27,6 +27,20 @@ class TestStoreApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_agent_activity_get(self) -> None:
+        """Test case for agent_activity_get
+
+        List your agent activity
+        """
+        pass
+
+    def test_agent_activity_summaries_get(self) -> None:
+        """Test case for agent_activity_summaries_get
+
+        Summarize agent activity on records
+        """
+        pass
+
     def test_analyses_get(self) -> None:
         """Test case for analyses_get
 

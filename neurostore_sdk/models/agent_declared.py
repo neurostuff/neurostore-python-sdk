@@ -18,20 +18,20 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class AnalysisContrastCellConditionsInner(BaseModel):
+class AgentDeclared(BaseModel):
     """
-    AnalysisContrastCellConditionsInner
+    what the client said about itself; never verified
     """ # noqa: E501
     name: Optional[StrictStr] = None
-    kind: Optional[StrictStr] = None
-    atoms: Optional[List[StrictStr]] = Field(default=None, description="The condition's `condition_atom` entries, `<axis>:<value>`.")
-    __properties: ClassVar[List[str]] = ["name", "kind", "atoms"]
+    version: Optional[StrictStr] = None
+    commit: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["name", "version", "commit"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -51,7 +51,7 @@ class AnalysisContrastCellConditionsInner(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AnalysisContrastCellConditionsInner from a JSON string"""
+        """Create an instance of AgentDeclared from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -71,16 +71,21 @@ class AnalysisContrastCellConditionsInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if kind (nullable) is None
+        # set to None if version (nullable) is None
         # and model_fields_set contains the field
-        if self.kind is None and "kind" in self.model_fields_set:
-            _dict['kind'] = None
+        if self.version is None and "version" in self.model_fields_set:
+            _dict['version'] = None
+
+        # set to None if commit (nullable) is None
+        # and model_fields_set contains the field
+        if self.commit is None and "commit" in self.model_fields_set:
+            _dict['commit'] = None
 
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AnalysisContrastCellConditionsInner from a dict"""
+        """Create an instance of AgentDeclared from a dict"""
         if obj is None:
             return None
 
@@ -89,8 +94,8 @@ class AnalysisContrastCellConditionsInner(BaseModel):
 
         _obj = cls.model_validate({
             "name": obj.get("name"),
-            "kind": obj.get("kind"),
-            "atoms": obj.get("atoms")
+            "version": obj.get("version"),
+            "commit": obj.get("commit")
         })
         return _obj
 

@@ -15,10 +15,10 @@
 
 import unittest
 
-from neurostore_sdk.models.analysis_features_contrast_held import AnalysisFeaturesContrastHeld
+from neurostore_sdk.models.agent_declared import AgentDeclared
 
-class TestAnalysisFeaturesContrastHeld(unittest.TestCase):
-    """AnalysisFeaturesContrastHeld unit test stubs"""
+class TestAgentDeclared(unittest.TestCase):
+    """AgentDeclared unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,27 +26,27 @@ class TestAnalysisFeaturesContrastHeld(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> AnalysisFeaturesContrastHeld:
-        """Test AnalysisFeaturesContrastHeld
+    def make_instance(self, include_optional) -> AgentDeclared:
+        """Test AgentDeclared
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `AnalysisFeaturesContrastHeld`
+        # uncomment below to create an instance of `AgentDeclared`
         """
-        model = AnalysisFeaturesContrastHeld()
+        model = AgentDeclared()
         if include_optional:
-            return AnalysisFeaturesContrastHeld(
-                facet = [
-                    ''
-                    ]
+            return AgentDeclared(
+                name = '',
+                version = '',
+                commit = ''
             )
         else:
-            return AnalysisFeaturesContrastHeld(
+            return AgentDeclared(
         )
         """
 
-    def testAnalysisFeaturesContrastHeld(self):
-        """Test AnalysisFeaturesContrastHeld"""
+    def testAgentDeclared(self):
+        """Test AgentDeclared"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 
