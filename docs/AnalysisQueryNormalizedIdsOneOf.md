@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 **ids** | [**AnalysisQueryStrings**](AnalysisQueryStrings.md) |  | [optional] 
 **all** | [**AnalysisQueryIds**](AnalysisQueryIds.md) |  | [optional] 
 **var_none** | [**AnalysisQueryIds**](AnalysisQueryIds.md) |  | [optional] 
-**descendants** | **bool** | Whether an id also matches the terms below it in its vocabulary. | [optional] [default to True]
 **when_unmapped** | **str** |  | [optional] [default to 'exclude']
 **when_silent** | [**AnalysisQueryWhenSilent**](AnalysisQueryWhenSilent.md) |  | [optional] [default to AnalysisQueryWhenSilent.EXCLUDE]
 

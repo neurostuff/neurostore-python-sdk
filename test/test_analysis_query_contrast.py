@@ -38,9 +38,12 @@ class TestAnalysisQueryContrast(unittest.TestCase):
             return AnalysisQueryContrast(
                 positive = None,
                 negative = None,
+                held = neurostore_sdk.models.analysis_query_contrast_held.AnalysisQueryContrastHeld(
+                    facet = null, ),
                 key = None,
-                set = None,
                 kind = None,
+                baseline_type = None,
+                direction = None,
                 groups = None
             )
         else:
