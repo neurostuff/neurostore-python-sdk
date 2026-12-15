@@ -41,7 +41,6 @@ class TestAnalysisQueryNormalizedIdsOneOf(unittest.TestCase):
                     ids = null, ),
                 var_none = neurostore_sdk.models.analysis_query_ids.AnalysisQueryIds(
                     ids = null, ),
-                descendants = True,
                 when_unmapped = 'exclude',
                 when_silent = 'exclude'
             )

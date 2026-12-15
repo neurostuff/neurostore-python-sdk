@@ -1,6 +1,6 @@
 # AnalysisQueryContrastSide
 
-Criteria on one side of the contrast: what the cells signed onto it carry, through their factor levels. `name` is the side's text (its cells' labels or levels and their conditions' names); has_patients, has_healthy and medical_condition read the side's groups as the top-level criteria read the analysis's; `timepoint` is a timepoint's relation_to_intervention, `arm_kind` an arm's kind, and `facet` one of the side's contrast-key facets (`valence:negative`, `~wording`, a baseline kind such as `fixation`). A text criterion in its place is shorthand for its `name`. 
+Criteria on one side of the contrast: what the cells signed onto it carry, through their factor levels. `name` is the side's text (its cells' labels or levels and their conditions' names); has_patients, has_healthy and medical_condition read the side's groups as the top-level criteria read the analysis's; `timepoint` is a timepoint's relation_to_intervention, `arm_kind` an arm's kind, and `facet` one of the side's facets: a condition atom (`<axis>:<value>`, as `congruency:incongruent`) or condition kind (`kind:rest`) the cells on this side carry and the other side's do not. A text criterion in its place is shorthand for its `name`. 
 
 ## Properties
 
